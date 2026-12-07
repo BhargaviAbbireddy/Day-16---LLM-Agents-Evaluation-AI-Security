@@ -1,0 +1,13 @@
+RAG EVALUATION SUMMARY
+======================
+Total questions evaluated: 30
+Human PASS labels: 18
+Human FAIL labels: 12
+
+OBSERVATIONS
+- Relevant policy information was retrieved for supported questions.
+- Unsupported questions also returned unrelated retrieved context.
+- The current RAG pipeline does not reliably abstain on unsupported questions.
+- Human labels are reference judgments, not automated LLM judge results.
+
+Evaluation output: reports/rag_30_eval_outputs.txt

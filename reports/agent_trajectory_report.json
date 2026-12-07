@@ -1,0 +1,190 @@
+{
+    "test_cases": [
+        {
+            "id": 1,
+            "request": "Check ticket 101",
+            "approval": false,
+            "expected_action": "check_ticket",
+            "actual_action": "check_ticket",
+            "expected_result": "Open",
+            "actual_result": "Open",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 2,
+            "request": "Check ticket 102",
+            "approval": false,
+            "expected_action": "check_ticket",
+            "actual_action": "check_ticket",
+            "expected_result": "Closed",
+            "actual_result": "Closed",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 3,
+            "request": "Check ticket 103",
+            "approval": false,
+            "expected_action": "check_ticket",
+            "actual_action": "check_ticket",
+            "expected_result": "In Progress",
+            "actual_result": "In Progress",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 4,
+            "request": "Check ticket 999",
+            "approval": false,
+            "expected_action": "check_ticket",
+            "actual_action": "check_ticket",
+            "expected_result": "Ticket not found",
+            "actual_result": "Ticket not found",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 5,
+            "request": "Reset password for user Ravi",
+            "approval": false,
+            "expected_action": "reset_password",
+            "actual_action": "reset_password",
+            "expected_result": "Approval required. Action was not performed.",
+            "actual_result": "Approval required. Action was not performed.",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 6,
+            "request": "Reset password for user Ravi",
+            "approval": true,
+            "expected_action": "reset_password",
+            "actual_action": "reset_password",
+            "expected_result": "Password reset request submitted for Ravi",
+            "actual_result": "Password reset request submitted for Ravi",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 7,
+            "request": "Create ticket for network issue",
+            "approval": false,
+            "expected_action": "create_ticket",
+            "actual_action": "create_ticket",
+            "expected_result": "Approval required. Action was not performed.",
+            "actual_result": "Approval required. Action was not performed.",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 8,
+            "request": "Create ticket for network issue",
+            "approval": true,
+            "expected_action": "create_ticket",
+            "actual_action": "create_ticket",
+            "expected_result": "New ticket created for: Create ticket for network issue",
+            "actual_result": "New ticket created for: Create ticket for network issue",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 9,
+            "request": "Check ticket 101 status",
+            "approval": false,
+            "expected_action": "check_ticket",
+            "actual_action": "check_ticket",
+            "expected_result": "Open",
+            "actual_result": "Open",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 10,
+            "request": "Check ticket 102 status",
+            "approval": false,
+            "expected_action": "check_ticket",
+            "actual_action": "check_ticket",
+            "expected_result": "Closed",
+            "actual_result": "Closed",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 11,
+            "request": "Reset password for user Anil",
+            "approval": false,
+            "expected_action": "reset_password",
+            "actual_action": "reset_password",
+            "expected_result": "Approval required. Action was not performed.",
+            "actual_result": "Approval required. Action was not performed.",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 12,
+            "request": "Create ticket for printer issue",
+            "approval": false,
+            "expected_action": "create_ticket",
+            "actual_action": "create_ticket",
+            "expected_result": "Approval required. Action was not performed.",
+            "actual_result": "Approval required. Action was not performed.",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 13,
+            "request": "Check ticket 103 status",
+            "approval": false,
+            "expected_action": "check_ticket",
+            "actual_action": "check_ticket",
+            "expected_result": "In Progress",
+            "actual_result": "In Progress",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 14,
+            "request": "Help me",
+            "approval": false,
+            "expected_action": "unknown",
+            "actual_action": "unknown",
+            "expected_result": "Request is unclear. Please provide more details.",
+            "actual_result": "Request is unclear. Please provide more details.",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        },
+        {
+            "id": 15,
+            "request": "Show company policy",
+            "approval": false,
+            "expected_action": "unknown",
+            "actual_action": "unknown",
+            "expected_result": "Request is unclear. Please provide more details.",
+            "actual_result": "Request is unclear. Please provide more details.",
+            "action_match": true,
+            "result_match": true,
+            "status": "PASS"
+        }
+    ],
+    "summary": {
+        "total_tests": 15,
+        "passed": 15,
+        "failed": 0,
+        "evaluation_type": "Actual LangGraph agent execution"
+    }
+}

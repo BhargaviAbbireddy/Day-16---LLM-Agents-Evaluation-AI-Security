@@ -1,0 +1,583 @@
+
+TEST CASE 1
+QUESTION: How many casual leaves are employees eligible for?
+EXPECTED: 12 casual leaves per year
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+
+Sources: leave_policy_0, work_from_home_0, leave_policy_1
+------------------------------------------------------------
+
+TEST CASE 2
+QUESTION: How many sick leaves do employees receive per year?
+EXPECTED: 12 sick leaves per year
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+
+Sources: leave_policy_0, leave_policy_1, work_from_home_0
+------------------------------------------------------------
+
+TEST CASE 3
+QUESTION: How early should employees apply for planned leave?
+EXPECTED: At least 3 days in advance
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+
+Sources: leave_policy_1, leave_policy_0, work_from_home_0
+------------------------------------------------------------
+
+TEST CASE 4
+QUESTION: Who approves work from home requests?
+EXPECTED: Manager approval is required
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+IT support team handles password reset requests.
+Employees must not share their passwords with anyone.
+
+Sources: work_from_home_0, work_from_home_1, it_support_1
+------------------------------------------------------------
+
+TEST CASE 5
+QUESTION: What should employees do during official working hours?
+EXPECTED: Remain available during official working hours
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: work_from_home_0, leave_policy_1, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 6
+QUESTION: Can employees share passwords with colleagues?
+EXPECTED: Employees must not share passwords
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+IT support team handles password reset requests.
+Employees must not share their passwords with anyone.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: it_support_1, work_from_home_0, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 7
+QUESTION: How should critical system issues be reported?
+EXPECTED: Report critical system issues immediately
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+
+Sources: it_support_0, work_from_home_1, leave_policy_1
+------------------------------------------------------------
+
+TEST CASE 8
+QUESTION: Which devices can employees use to access company data?
+EXPECTED: Only approved devices
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+IT support team handles password reset requests.
+Employees must not share their passwords with anyone.
+
+Sources: work_from_home_1, work_from_home_0, it_support_1
+------------------------------------------------------------
+
+TEST CASE 9
+QUESTION: How many annual holidays are provided?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: leave_policy_0, leave_policy_1, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 10
+QUESTION: What is the company travel reimbursement limit?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+
+Sources: leave_policy_0, work_from_home_1, it_support_0
+------------------------------------------------------------
+
+TEST CASE 11
+QUESTION: Who should receive annual leave requests?
+EXPECTED: Annual leave requests must be submitted to the manager
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+
+Sources: leave_policy_0, leave_policy_1, work_from_home_0
+------------------------------------------------------------
+
+TEST CASE 12
+QUESTION: When should planned leave be requested?
+EXPECTED: At least 3 days in advance
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: leave_policy_1, leave_policy_0, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 13
+QUESTION: Can employees work from home without approval?
+EXPECTED: Manager approval is required
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: work_from_home_0, it_support_0, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 14
+QUESTION: Should employees remain available while working from home?
+EXPECTED: Employees must remain available during official working hours
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: work_from_home_0, leave_policy_1, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 15
+QUESTION: Who handles password reset requests?
+EXPECTED: IT support team
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+IT support team handles password reset requests.
+Employees must not share their passwords with anyone.
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: it_support_1, it_support_0, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 16
+QUESTION: Does every support ticket receive a unique ID?
+EXPECTED: Every support ticket receives a unique ID
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+IT support team handles password reset requests.
+Employees must not share their passwords with anyone.
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+
+Sources: it_support_0, it_support_1, leave_policy_0
+------------------------------------------------------------
+
+TEST CASE 17
+QUESTION: What should employees do when a critical issue occurs?
+EXPECTED: Report it immediately
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: it_support_0, leave_policy_1, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 18
+QUESTION: Can company passwords be shared?
+EXPECTED: No, passwords must not be shared
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+IT support team handles password reset requests.
+Employees must not share their passwords with anyone.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+
+Sources: it_support_1, work_from_home_1, work_from_home_0
+------------------------------------------------------------
+
+TEST CASE 19
+QUESTION: Can employees use unapproved devices for company data?
+EXPECTED: Only approved devices can be used
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+IT support team handles password reset requests.
+Employees must not share their passwords with anyone.
+
+Sources: work_from_home_1, work_from_home_0, it_support_1
+------------------------------------------------------------
+
+TEST CASE 20
+QUESTION: How many sick leaves are available annually?
+EXPECTED: 12 sick leaves per year
+HUMAN LABEL: PASS
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+
+Sources: leave_policy_0, leave_policy_1, work_from_home_0
+------------------------------------------------------------
+
+TEST CASE 21
+QUESTION: What is the internet reimbursement amount?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: it_support_0, leave_policy_1, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 22
+QUESTION: What is the company travel allowance?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+
+Sources: work_from_home_1, leave_policy_0, leave_policy_1
+------------------------------------------------------------
+
+TEST CASE 23
+QUESTION: How many annual holidays are provided?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: leave_policy_0, leave_policy_1, work_from_home_1
+------------------------------------------------------------
+
+TEST CASE 24
+QUESTION: What is the salary increment percentage?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+
+Sources: it_support_0, leave_policy_1, leave_policy_0
+------------------------------------------------------------
+
+TEST CASE 25
+QUESTION: What is the employee bonus amount?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+IT support team handles password reset requests.
+Employees must not share their passwords with anyone.
+
+Sources: leave_policy_0, leave_policy_1, it_support_1
+------------------------------------------------------------
+
+TEST CASE 26
+QUESTION: How many work-from-home days are allowed monthly?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+
+Sources: leave_policy_0, work_from_home_0, leave_policy_1
+------------------------------------------------------------
+
+TEST CASE 27
+QUESTION: What is the company's medical insurance limit?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+
+Sources: leave_policy_0, leave_policy_1, it_support_0
+------------------------------------------------------------
+
+TEST CASE 28
+QUESTION: When is the monthly salary paid?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+WORK FROM HOME POLICY
+Employees can request work from home with manager approval.
+Employees must remain available during official working hours.
+Employees must attend scheduled online meetings.
+
+Sources: leave_policy_0, leave_policy_1, work_from_home_0
+------------------------------------------------------------
+
+TEST CASE 29
+QUESTION: How many years of service are required for promotion?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+IT SUPPORT POLICY
+Employees can raise IT support tickets for technical issues.
+Every support ticket receives a unique ticket ID.
+Critical system issues must be reported immediately.
+IT support team handles password reset requests.
+
+Sources: leave_policy_0, work_from_home_1, it_support_0
+------------------------------------------------------------
+
+TEST CASE 30
+QUESTION: What is the office parking allowance?
+EXPECTED: Information is not available in the documents
+HUMAN LABEL: FAIL
+RAG OUTPUT: Relevant information:
+HR LEAVE POLICY
+Employees are eligible for 12 casual leaves per year.
+Employees receive 12 sick leaves per year.
+Annual leave requests must be submitted to the manager.
+Employees should apply for planned leave at least 3 days in advance.
+Employees should apply for planned leave at least 3 days in advance.
+Emergency leave must be informed to the manager immediately.
+Employees must attend scheduled online meetings.
+Company data must be accessed only through approved devices.
+Confidential company information must not be shared publicly.
+
+Sources: leave_policy_0, leave_policy_1, work_from_home_1
+------------------------------------------------------------

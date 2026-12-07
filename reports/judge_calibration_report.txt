@@ -1,0 +1,12 @@
+HUMAN-LABEL JUDGE CALIBRATION REPORT
+====================================
+Total test cases: 30
+Judge PASS: 18
+Judge FAIL: 12
+Human-label agreements: 30/30
+Agreement percentage: 100.0%
+
+Evaluation method: Rule-based phrase matching with equivalent wording.
+This is a local rule-based calibration, not an external LLM judge.
+Unsupported questions are expected to receive a clear not-found response.
+The current RAG system may retrieve unrelated context for unsupported questions.

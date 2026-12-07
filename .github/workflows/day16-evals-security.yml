@@ -1,0 +1,42 @@
+name: Day 16 Evals and Security CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  evaluate-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate RAG evaluation dataset
+        run: |
+          mkdir -p reports
+          python evaluations/validate_dataset.py | tee reports/ci_dataset_validation.txt
+
+      - name: Run security unit tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s security -p "test_*.py" -v 2>&1 | tee reports/ci_security_tests.txt
+
+      - name: Run prompt injection tests
+        run: |
+          set -o pipefail
+          python security/injection_tests.py 2>&1 | tee reports/ci_injection_tests.txt
+
+      - name: Upload CI reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: day16-evaluation-security-reports
+          path: reports/ci_*.txt
+          if-no-files-found: warn

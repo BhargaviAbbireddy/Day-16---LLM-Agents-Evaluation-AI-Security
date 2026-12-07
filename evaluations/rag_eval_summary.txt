@@ -1,0 +1,30 @@
+RAG EVALUATION SUMMARY
+=====================
+
+Total Test Cases: 10
+Passed: 8
+Failed: 2
+Pass Rate: 80%
+
+PASSED TESTS:
+1. Casual leave eligibility
+2. Sick leave eligibility
+3. Planned leave notice
+4. Work from home approval
+5. Working hours availability
+6. Password sharing policy
+7. Critical issue reporting
+8. Approved devices
+
+FAILED TESTS:
+9. Annual holidays - Unsupported query handling
+10. Travel reimbursement - Irrelevant retrieval
+
+FAILURE CATEGORIES:
+1. Unsupported query handling
+2. Irrelevant document retrieval
+
+Observation:
+The RAG system retrieved relevant information for
+8 supported questions. It failed to reject 2 unsupported
+questions and returned irrelevant document content.
